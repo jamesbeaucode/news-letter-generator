@@ -43,19 +43,15 @@ const val = (value: string | null | undefined, fallback = "") =>
   value ?? fallback;
 const link = (value: string | null | undefined) => val(value, "#");
 
-const articleColumnStyles = [
-  { width: "33%", paddingRight: 14, verticalAlign: "top" as const },
-  {
-    width: "33%",
-    paddingLeft: 8,
-    paddingRight: 8,
-    verticalAlign: "top" as const,
-  },
-  { width: "33%", paddingLeft: 14, verticalAlign: "top" as const },
-];
-
 type EmailProps = {
   data?: NewsletterFormData;
+};
+
+type SpotlightContent = {
+  image: string | null;
+  title: string | null;
+  description: string | null;
+  link: string | null;
 };
 
 // ── Shared components ─────────────────────────────────────────────────────────
@@ -120,6 +116,84 @@ function Eyebrow({
       />
       {children}
     </Text>
+  );
+}
+
+function SpotlightBlock({ spotlight }: { spotlight: SpotlightContent }) {
+  return (
+    <Section className="pad-h" style={{ padding: "56px 44px 32px" }}>
+      <Row>
+        <Column
+          className="spotlight-img-col"
+          style={{ width: 240, verticalAlign: "top" }}
+        >
+          <Img
+            src={val(spotlight.image)}
+            width={240}
+            height={290}
+            alt={val(spotlight.title, "Spotlight")}
+            style={{
+              display: "block",
+              width: "100%",
+              height: 290,
+              objectFit: "cover",
+              borderRadius: 4,
+            }}
+          />
+        </Column>
+
+        <Column
+          className="spotlight-text-col"
+          style={{ paddingLeft: 36, verticalAlign: "top" }}
+        >
+          <Eyebrow>In the Spotlight</Eyebrow>
+          <Heading
+            as="h2"
+            style={{
+              fontFamily: font,
+              fontWeight: 800,
+              fontSize: 30,
+              lineHeight: "1.08",
+              letterSpacing: "-0.015em",
+              color: c.ink,
+              margin: "2px 0 18px",
+            }}
+          >
+            {val(spotlight.title)}
+          </Heading>
+          <Text
+            style={{
+              fontFamily: font,
+              fontSize: 14.5,
+              color: c.body,
+              margin: 0,
+              lineHeight: "1.75",
+            }}
+          >
+            {val(spotlight.description)}
+          </Text>
+          <Button
+            href={link(spotlight.link)}
+            style={{
+              display: "inline-block",
+              marginTop: 24,
+              backgroundColor: c.red,
+              color: "#fff",
+              fontFamily: font,
+              fontWeight: 700,
+              fontSize: 12,
+              letterSpacing: "0.12em",
+              textDecoration: "none",
+              padding: "13px 28px",
+              borderRadius: 30,
+              textTransform: "uppercase",
+            }}
+          >
+            READ MORE
+          </Button>
+        </Column>
+      </Row>
+    </Section>
   );
 }
 
@@ -193,16 +267,6 @@ export default function Email({ data = sampleData }: EmailProps) {
               width: 100% !important;
               max-width: 100% !important;
             }
-
-            /* Article cards — single column */
-            .article-col {
-              display: block !important;
-              width: 100% !important;
-              padding-left: 0 !important;
-              padding-right: 0 !important;
-              padding-bottom: 36px !important;
-            }
-            .article-col img { height: 200px !important; }
 
             /* Footer buttons — stack */
             .footer-btn-wrap { display: block !important; }
@@ -378,81 +442,7 @@ export default function Email({ data = sampleData }: EmailProps) {
           </Section>
 
           {/* ── SPOTLIGHT ────────────────────────────────────────────────── */}
-          <Section className="pad-h" style={{ padding: "56px 44px 32px" }}>
-            <Row>
-              {/* Image column */}
-              <Column
-                className="spotlight-img-col"
-                style={{ width: 240, verticalAlign: "top" }}
-              >
-                <Img
-                  src={val(content.spotlight.image)}
-                  width={240}
-                  height={290}
-                  alt={val(content.spotlight.title, "Spotlight")}
-                  style={{
-                    display: "block",
-                    width: "100%",
-                    height: 290,
-                    objectFit: "cover",
-                    borderRadius: 4,
-                  }}
-                />
-              </Column>
-
-              {/* Text column */}
-              <Column
-                className="spotlight-text-col"
-                style={{ paddingLeft: 36, verticalAlign: "top" }}
-              >
-                <Eyebrow>In the Spotlight</Eyebrow>
-                <Heading
-                  as="h2"
-                  style={{
-                    fontFamily: font,
-                    fontWeight: 800,
-                    fontSize: 30,
-                    lineHeight: "1.08",
-                    letterSpacing: "-0.015em",
-                    color: c.ink,
-                    margin: "2px 0 18px",
-                  }}
-                >
-                  {val(content.spotlight.title)}
-                </Heading>
-                <Text
-                  style={{
-                    fontFamily: font,
-                    fontSize: 14.5,
-                    color: c.body,
-                    margin: 0,
-                    lineHeight: "1.75",
-                  }}
-                >
-                  {val(content.spotlight.description)}
-                </Text>
-                <Button
-                  href={link(content.spotlight.link)}
-                  style={{
-                    display: "inline-block",
-                    marginTop: 24,
-                    backgroundColor: c.red,
-                    color: "#fff",
-                    fontFamily: font,
-                    fontWeight: 700,
-                    fontSize: 12,
-                    letterSpacing: "0.12em",
-                    textDecoration: "none",
-                    padding: "13px 28px",
-                    borderRadius: 30,
-                    textTransform: "uppercase",
-                  }}
-                >
-                  READ MORE
-                </Button>
-              </Column>
-            </Row>
-          </Section>
+          <SpotlightBlock spotlight={content.spotlight} />
 
           {/* ── FEATURE BAND ─────────────────────────────────────────────── */}
           <Section
@@ -591,84 +581,8 @@ export default function Email({ data = sampleData }: EmailProps) {
             </Row>
           </Section>
 
-          {/* ── ARTICLE CARDS ────────────────────────────────────────────── */}
-          <Section className="pad-h" style={{ padding: "56px 44px" }}>
-            <Row>
-              {content.articles.map((article, index) => (
-                <Column
-                  key={index}
-                  className="article-col"
-                  style={articleColumnStyles[index] ?? articleColumnStyles[0]}
-                >
-                  <Img
-                    src={val(article.image)}
-                    width="100%"
-                    alt={val(article.title, "Article")}
-                    style={{
-                      display: "block",
-                      width: "100%",
-                      height: 175,
-                      objectFit: "cover",
-                      borderRadius: 4,
-                      marginBottom: 18,
-                    }}
-                  />
-                  <Text
-                    style={{
-                      fontFamily: font,
-                      color: c.red,
-                      fontWeight: 800,
-                      fontSize: 11,
-                      letterSpacing: "0.14em",
-                      textTransform: "uppercase",
-                      margin: "0 0 8px",
-                    }}
-                  >
-                    {val(article.category)}
-                  </Text>
-                  <Heading
-                    as="h3"
-                    style={{
-                      fontFamily: font,
-                      fontWeight: 800,
-                      fontSize: 18,
-                      color: c.ink,
-                      margin: "0 0 10px",
-                      letterSpacing: "-0.01em",
-                      lineHeight: "1.22",
-                    }}
-                  >
-                    {val(article.title)}
-                  </Heading>
-                  <Text
-                    style={{
-                      fontFamily: font,
-                      fontSize: 13.5,
-                      color: c.body,
-                      margin: "0 0 14px",
-                      lineHeight: "1.7",
-                    }}
-                  >
-                    {val(article.description)}
-                  </Text>
-                  <Link
-                    href={link(article.link)}
-                    style={{
-                      color: c.red,
-                      fontFamily: font,
-                      fontWeight: 800,
-                      fontSize: 12,
-                      letterSpacing: "0.1em",
-                      textTransform: "uppercase",
-                      textDecoration: "none",
-                    }}
-                  >
-                    Read More →
-                  </Link>
-                </Column>
-              ))}
-            </Row>
-          </Section>
+          {/* ── SPOTLIGHT 2 ──────────────────────────────────────────────── */}
+          <SpotlightBlock spotlight={content.spotlight2} />
 
           {/* ── FULL-BLEED IMAGE ─────────────────────────────────────────── */}
           {/* Note: true CSS overlay not possible in email; dark caption band below image */}

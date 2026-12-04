@@ -3,14 +3,6 @@ import { v } from "convex/values";
 /** Nullable string fields used throughout the newsletter form. */
 export const nullableString = v.union(v.string(), v.null());
 
-export const newsletterArticle = v.object({
-  image: nullableString,
-  category: nullableString,
-  title: nullableString,
-  description: nullableString,
-  link: nullableString,
-});
-
 export const newsletterMainArticle = v.object({
   subTitle: nullableString,
   title: nullableString,
@@ -59,7 +51,7 @@ export const newsletterFormData = v.object({
   mainArticle: newsletterMainArticle,
   spotlight: newsletterSpotlight,
   blog: newsletterBlog,
-  articles: v.array(newsletterArticle),
+  spotlight2: newsletterSpotlight,
   sideLines: newsletterSideLines,
   whatNext: newsletterWhatNext,
 });

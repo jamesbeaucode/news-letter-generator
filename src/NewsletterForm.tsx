@@ -99,7 +99,6 @@ function NewsletterForm() {
   const updateField = useNewsLetterStore((state) => state.updateField);
   const updateNested = useNewsLetterStore((state) => state.updateNested);
   const updateBlogSub = useNewsLetterStore((state) => state.updateBlogSub);
-  const updateArticle = useNewsLetterStore((state) => state.updateArticle);
   const loadSampleData = useNewsLetterStore((state) => state.loadSampleData);
 
   return (
@@ -233,44 +232,38 @@ function NewsletterForm() {
         />
       </FormSection>
 
-      {data.articles.map((article, index) => (
-        <FormSection
-          key={index}
-          title={`Article ${index + 1}`}
-          info={{
-            description:
-              "Each article card appears in the articles grid with an image, category, title, description, and link.",
-            imageUrl: `/images/articles.png`,
-          }}
-        >
-          <Field
-            label="Image URL"
-            value={article.image}
-            onChange={(value) => updateArticle(index, "image", value)}
-          />
-          <Field
-            label="Category"
-            value={article.category}
-            onChange={(value) => updateArticle(index, "category", value)}
-          />
-          <Field
-            label="Title"
-            value={article.title}
-            onChange={(value) => updateArticle(index, "title", value)}
-          />
-          <Field
-            label="Description"
-            value={article.description}
-            onChange={(value) => updateArticle(index, "description", value)}
-            multiline
-          />
-          <Field
-            label="Link"
-            value={article.link}
-            onChange={(value) => updateArticle(index, "link", value)}
-          />
-        </FormSection>
-      ))}
+      <FormSection
+        title="Spotlight 2"
+        info={{
+          description:
+            "A second In the Spotlight block with an image, title, description, and link — same layout as the first spotlight.",
+          imageUrl: "/images/spotlight.png",
+        }}
+      >
+        <Field
+          label="Image URL"
+          value={data.spotlight2.image}
+          onChange={(value) => updateNested("spotlight2", "image", value)}
+        />
+        <Field
+          label="Title"
+          value={data.spotlight2.title}
+          onChange={(value) => updateNested("spotlight2", "title", value)}
+        />
+        <Field
+          label="Description"
+          value={data.spotlight2.description}
+          onChange={(value) =>
+            updateNested("spotlight2", "description", value)
+          }
+          multiline
+        />
+        <Field
+          label="Link"
+          value={data.spotlight2.link}
+          onChange={(value) => updateNested("spotlight2", "link", value)}
+        />
+      </FormSection>
 
       <FormSection
         title="Side lines"

@@ -33,35 +33,15 @@ export const sampleData = {
         "Three reads on building the systems behind great coaching — from leadership and culture to the day-to-day work of planning a season that survives contact with reality.",
     },
   },
-  articles: [
-    {
-      image:
-        "https://www.image2url.com/r2/default/images/1780923775090-f602832e-acec-4145-af18-d6bcf3b44649.webp",
-      category: "Leadership",
-      title: "Creating a Winning Team Culture",
-      description:
-        "Real culture shows up in the details — how feedback is delivered, how standards are enforced. The strongest cultures are built through repetition, not inspiration.",
-      link: "https://www.google.com",
-    },
-    {
-      image:
-        "https://www.image2url.com/r2/default/images/1780923775090-f602832e-acec-4145-af18-d6bcf3b44649.webp",
-      category: "Coach's Toolkit",
-      title: "One Question Worth Asking",
-      description:
-        "If a new coach joined tomorrow, how long until they understood how you do things? The strongest organizations don't rely on tribal knowledge.",
-      link: "https://www.google.com",
-    },
-    {
-      image:
-        "https://www.image2url.com/r2/default/images/1780923775090-f602832e-acec-4145-af18-d6bcf3b44649.webp",
-      category: "Planning",
-      title: "Building Smarter Training Plans",
-      description:
-        "The best plans aren't rigid — they're adaptable. See how teams keep structure without sacrificing the flexibility every coach knows they need.",
-      link: "https://www.google.com",
-    },
-  ],
+  spotlight2: {
+    image:
+      "https://www.image2url.com/r2/default/images/1780923775090-f602832e-acec-4145-af18-d6bcf3b44649.webp",
+    title:
+      "Paul Carson Discusses the Hockey Canada Network and the Ascend Platform Behind Its Success",
+    description:
+      "Great player development starts with well-supported coaches. Paul Carson, former Vice-President of Membership Development at Hockey Canada, shares how the Hockey Canada Network, powered by Ascend, helps connect coaches with the resources they need to support their players.",
+    link: "https://www.google.com",
+  },
   sideLines: {
     title: "The World Cup Effect Is Already Starting",
     link: "https://www.google.com",
@@ -77,9 +57,6 @@ export const sampleData = {
 };
 
 export type NewsletterData = typeof sampleData;
-
-type ArticleData = NewsletterData["articles"][number];
-type NullableArticle = { [K in keyof ArticleData]: string | null };
 
 export type NewsletterFormData = {
   heroImage: string | null;
@@ -106,7 +83,12 @@ export type NewsletterFormData = {
       description: string | null;
     };
   };
-  articles: NullableArticle[];
+  spotlight2: {
+    image: string | null;
+    title: string | null;
+    description: string | null;
+    link: string | null;
+  };
   sideLines: {
     title: string | null;
     link: string | null;
@@ -117,14 +99,6 @@ export type NewsletterFormData = {
     description: string | null;
   };
 };
-
-const emptyArticle = (): NullableArticle => ({
-  image: null,
-  category: null,
-  title: null,
-  description: null,
-  link: null,
-});
 
 export const createEmptyData = (): NewsletterFormData => ({
   heroImage: null,
@@ -139,7 +113,7 @@ export const createEmptyData = (): NewsletterFormData => ({
     link: null,
     subBlog: { title: null, description: null },
   },
-  articles: [emptyArticle(), emptyArticle(), emptyArticle()],
+  spotlight2: { image: null, title: null, description: null, link: null },
   sideLines: { title: null, link: null, image: null },
   whatNext: { title: null, description: null },
 });
@@ -163,6 +137,7 @@ type NestedSectionKey =
   | "mainArticle"
   | "spotlight"
   | "blog"
+  | "spotlight2"
   | "sideLines"
   | "whatNext";
 
@@ -182,11 +157,6 @@ type NewsLetterStore = {
   ) => void;
   updateBlogSub: (
     key: keyof NewsletterFormData["blog"]["subBlog"],
-    value: string,
-  ) => void;
-  updateArticle: (
-    index: number,
-    key: keyof NullableArticle,
     value: string,
   ) => void;
   loadSampleData: () => void;
@@ -216,16 +186,6 @@ export const useNewsLetterStore = create<NewsLetterStore>((set) => ({
           ...state.data.blog,
           subBlog: { ...state.data.blog.subBlog, [key]: value },
         },
-      },
-    })),
-
-  updateArticle: (index, key, value) =>
-    set((state) => ({
-      data: {
-        ...state.data,
-        articles: state.data.articles.map((article, i) =>
-          i === index ? { ...article, [key]: value } : article,
-        ),
       },
     })),
 
