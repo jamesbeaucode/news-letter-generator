@@ -31,6 +31,7 @@ export const sampleData = {
       title: "More from the field",
       description:
         "Three reads on building the systems behind great coaching — from leadership and culture to the day-to-day work of planning a season that survives contact with reality.",
+      link: "https://www.google.com",
     },
   },
   spotlight2: {
@@ -81,6 +82,7 @@ export type NewsletterFormData = {
     subBlog: {
       title: string | null;
       description: string | null;
+      link: string | null;
     };
   };
   spotlight2: {
@@ -111,7 +113,7 @@ export const createEmptyData = (): NewsletterFormData => ({
     image: null,
     description: null,
     link: null,
-    subBlog: { title: null, description: null },
+    subBlog: { title: null, description: null, link: null },
   },
   spotlight2: { image: null, title: null, description: null, link: null },
   sideLines: { title: null, link: null, image: null },
@@ -132,6 +134,14 @@ const hasPopulatedValue = (value: unknown): boolean => {
 
 export const hasPopulatedData = (data: NewsletterFormData) =>
   hasPopulatedValue(data);
+
+type NewsletterFormDataInput = Omit<NewsletterFormData, "blog"> & {
+  blog: Omit<NewsletterFormData["blog"], "subBlog"> & {
+    subBlog: Omit<NewsletterFormData["blog"]["subBlog"], "link"> & {
+      link?: string | null;
+    };
+  };
+};
 
 type NestedSectionKey =
   | "mainArticle"
@@ -160,7 +170,7 @@ type NewsLetterStore = {
     value: string,
   ) => void;
   loadSampleData: () => void;
-  setData: (data: NewsletterFormData) => void;
+  setData: (data: NewsletterFormDataInput) => void;
   clearData: () => void;
 };
 
@@ -191,7 +201,19 @@ export const useNewsLetterStore = create<NewsLetterStore>((set) => ({
 
   loadSampleData: () => set({ data: sampleData }),
 
-  setData: (data) => set({ data }),
+  setData: (data) =>
+    set({
+      data: {
+        ...data,
+        blog: {
+          ...data.blog,
+          subBlog: {
+            ...data.blog.subBlog,
+            link: data.blog.subBlog.link ?? null,
+          },
+        },
+      },
+    }),
 
   clearData: () => set({ data: createEmptyData() }),
 }));

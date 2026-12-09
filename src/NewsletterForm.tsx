@@ -215,7 +215,7 @@ function NewsletterForm() {
           multiline
         />
         <Field
-          label="Link"
+          label="Read more link"
           value={data.blog.link}
           onChange={(value) => updateNested("blog", "link", value)}
         />
@@ -229,6 +229,11 @@ function NewsletterForm() {
           value={data.blog.subBlog.description}
           onChange={(value) => updateBlogSub("description", value)}
           multiline
+        />
+        <Field
+          label="Sub-blog link"
+          value={data.blog.subBlog.link}
+          onChange={(value) => updateBlogSub("link", value)}
         />
       </FormSection>
 

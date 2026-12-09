@@ -505,11 +505,28 @@ export default function Email({ data = sampleData }: EmailProps) {
                 >
                   {val(content.blog.description)}
                 </Text>
+                <Link
+                  href={link(content.blog.link)}
+                  style={{
+                    display: "inline-block",
+                    marginTop: 18,
+                    color: c.red,
+                    fontFamily: font,
+                    fontWeight: 800,
+                    fontSize: 12,
+                    letterSpacing: "0.1em",
+                    textTransform: "uppercase",
+                    textDecoration: "none",
+                  }}
+                >
+                  Read More →
+                </Link>
               </Column>
             </Row>
           </Section>
 
           {/* ── MORE FROM THE FIELD ──────────────────────────────────────── */}
+          {val(content.blog.subBlog.title).trim() ? (
           <Section
             className="pad-h"
             style={{ backgroundColor: c.band, padding: "0 44px 56px" }}
@@ -559,7 +576,7 @@ export default function Email({ data = sampleData }: EmailProps) {
                   {val(content.blog.subBlog.description)}
                 </Text>
                 <Button
-                  href={link(content.blog.link)}
+                  href={link(content.blog.subBlog.link)}
                   style={{
                     display: "inline-block",
                     backgroundColor: "transparent",
@@ -580,6 +597,7 @@ export default function Email({ data = sampleData }: EmailProps) {
               </Column>
             </Row>
           </Section>
+          ) : null}
 
           {/* ── SPOTLIGHT 2 ──────────────────────────────────────────────── */}
           <SpotlightBlock spotlight={content.spotlight2} />

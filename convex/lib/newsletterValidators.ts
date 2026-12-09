@@ -19,6 +19,7 @@ export const newsletterSpotlight = v.object({
 export const newsletterSubBlog = v.object({
   title: nullableString,
   description: nullableString,
+  link: v.optional(nullableString),
 });
 
 export const newsletterBlog = v.object({
