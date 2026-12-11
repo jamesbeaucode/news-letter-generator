@@ -225,6 +225,7 @@ export default function Email({ data = sampleData }: EmailProps) {
             .hero-nav { padding: 20px 16px 0 !important; }
             .hero-title-block { padding: 36px 16px 28px !important; }
             .hero-h1 { font-size: 32px !important; line-height: 1.1 !important; }
+            .hero-bg { height: 257px !important; min-height: 257px !important; }
 
             /* Spotlight — stack image above text */
             .spotlight-img-col,
@@ -235,21 +236,24 @@ export default function Email({ data = sampleData }: EmailProps) {
             .spotlight-img-col img { height: 220px !important; }
             .spotlight-text-col { padding-left: 0 !important; padding-top: 24px !important; }
 
-            /* Blog band — stack image above text */
+            /* Blog band — stack text above image */
             .blog-img-col,
             .blog-text-col {
               display: block !important;
               width: 100% !important;
             }
             .blog-img-col img { height: 200px !important; }
-            .blog-text-col { padding-left: 0 !important; padding-top: 20px !important; }
+            .blog-img-col { padding-left: 0 !important; padding-top: 20px !important; }
+            .blog-text-col { padding-left: 0 !important; }
 
-            /* More from the field — stack */
+            /* More from the field — stack text above heading */
             .more-heading-col {
               display: block !important;
               width: 100% !important;
               max-width: 100% !important;
               min-width: 100% !important;
+              padding-left: 0 !important;
+              padding-top: 20px !important;
               box-sizing: border-box !important;
             }
             .more-text-col {
@@ -258,7 +262,6 @@ export default function Email({ data = sampleData }: EmailProps) {
               max-width: 100% !important;
               min-width: 100% !important;
               padding-left: 0 !important;
-              padding-top: 20px !important;
               box-sizing: border-box !important;
             }
             .more-field-h {
@@ -305,12 +308,16 @@ export default function Email({ data = sampleData }: EmailProps) {
           <Section style={{ padding: 0 }}>
             <Row>
               <Column
+                className="hero-bg"
+                height={409}
                 style={{
                   backgroundImage: `url(${val(content.heroImage)})`,
                   backgroundSize: "cover",
                   backgroundPosition: "center 30%",
                   backgroundColor: "#4f5a63",
                   padding: 0,
+                  height: 409,
+                  minHeight: 409,
                 }}
               >
                 {/* Nav bar */}
@@ -470,29 +477,10 @@ export default function Email({ data = sampleData }: EmailProps) {
               </Column>
             </Row>
             <Row>
-              {/* Feature image */}
-              <Column
-                className="blog-img-col"
-                style={{ width: 240, verticalAlign: "middle" }}
-              >
-                <Img
-                  src={val(content.blog.image)}
-                  width={240}
-                  height={150}
-                  alt={val(content.blog.title, "Blog feature")}
-                  style={{
-                    display: "block",
-                    width: "100%",
-                    height: 150,
-                    objectFit: "cover",
-                    borderRadius: 4,
-                  }}
-                />
-              </Column>
               {/* Feature text */}
               <Column
                 className="blog-text-col"
-                style={{ paddingLeft: 36, verticalAlign: "middle" }}
+                style={{ verticalAlign: "middle" }}
               >
                 <Text
                   style={{
@@ -522,81 +510,97 @@ export default function Email({ data = sampleData }: EmailProps) {
                   Read More →
                 </Link>
               </Column>
+              {/* Feature image */}
+              <Column
+                className="blog-img-col"
+                style={{ width: 240, paddingLeft: 36, verticalAlign: "middle" }}
+              >
+                <Img
+                  src={val(content.blog.image)}
+                  width={240}
+                  height={150}
+                  alt={val(content.blog.title, "Blog feature")}
+                  style={{
+                    display: "block",
+                    width: "100%",
+                    height: 150,
+                    objectFit: "cover",
+                    borderRadius: 4,
+                  }}
+                />
+              </Column>
             </Row>
           </Section>
 
           {/* ── MORE FROM THE FIELD ──────────────────────────────────────── */}
           {val(content.blog.subBlog.title).trim() ? (
-          <Section
-            className="pad-h"
-            style={{ backgroundColor: c.band, padding: "0 44px 56px" }}
-          >
-            <Hr
-              style={{
-                borderColor: "rgba(255,255,255,0.12)",
-                margin: "0 0 40px",
-              }}
-            />
-            <Row>
-              {/* Big heading */}
-              <Column
-                className="more-heading-col"
-                style={{ width: 240, verticalAlign: "top" }}
-              >
-                <Heading
-                  as="h2"
-                  className="more-field-h"
-                  style={{
-                    fontFamily: font,
-                    fontWeight: 800,
-                    fontSize: 42,
-                    lineHeight: "1.02",
-                    letterSpacing: "-0.02em",
-                    color: "#fff",
-                    margin: 0,
-                  }}
+            <Section
+              className="pad-h"
+              style={{ backgroundColor: c.band, padding: "0 44px 56px" }}
+            >
+              <Hr
+                style={{
+                  borderColor: "rgba(255,255,255,0.12)",
+                  margin: "0 0 40px",
+                }}
+              />
+              <Row>
+                {/* Text + ghost CTA */}
+                <Column
+                  className="more-text-col"
+                  style={{ verticalAlign: "top" }}
                 >
-                  {val(content.blog.subBlog.title)}
-                </Heading>
-              </Column>
-              {/* Text + ghost CTA */}
-              <Column
-                className="more-text-col"
-                style={{ paddingLeft: 36, verticalAlign: "top" }}
-              >
-                <Text
-                  style={{
-                    fontFamily: font,
-                    fontSize: 14,
-                    color: c.bandSoft,
-                    margin: "0 0 24px",
-                    lineHeight: "1.7",
-                  }}
+                  <Text
+                    style={{
+                      fontFamily: font,
+                      fontSize: 14,
+                      color: c.bandSoft,
+                      margin: "0 0 24px",
+                      lineHeight: "1.7",
+                    }}
+                  >
+                    {val(content.blog.subBlog.description)}
+                  </Text>
+                  <Link
+                    href={link(content.blog.subBlog.link)}
+                    style={{
+                      display: "inline-block",
+                      marginTop: 18,
+                      color: c.red,
+                      fontFamily: font,
+                      fontWeight: 800,
+                      fontSize: 12,
+                      letterSpacing: "0.1em",
+                      textTransform: "uppercase",
+                      textDecoration: "none",
+                    }}
+                  >
+                    Read More →
+                  </Link>
+                </Column>
+                {/* Big heading */}
+                <Column
+                  className="more-heading-col"
+                  style={{ width: 240, paddingLeft: 36, verticalAlign: "top" }}
                 >
-                  {val(content.blog.subBlog.description)}
-                </Text>
-                <Button
-                  href={link(content.blog.subBlog.link)}
-                  style={{
-                    display: "inline-block",
-                    backgroundColor: "transparent",
-                    color: "#fff",
-                    fontFamily: font,
-                    fontWeight: 700,
-                    fontSize: 12,
-                    letterSpacing: "0.12em",
-                    textDecoration: "none",
-                    padding: "12px 28px",
-                    borderRadius: 30,
-                    border: "1.5px solid rgba(255,255,255,0.55)",
-                    textTransform: "uppercase",
-                  }}
-                >
-                  READ MORE
-                </Button>
-              </Column>
-            </Row>
-          </Section>
+                  <Heading
+                    as="h2"
+                    className="more-field-h"
+                    style={{
+                      fontFamily: font,
+                      fontWeight: 800,
+                      fontSize: 42,
+                      lineHeight: "1.02",
+                      letterSpacing: "-0.02em",
+                      color: "#fff",
+                      margin: 0,
+                    }}
+                  >
+                    {val(content.blog.subBlog.title)}
+                  </Heading>
+                </Column>
+              </Row>
+            </Section>
           ) : null}
 
           {/* ── SPOTLIGHT 2 ──────────────────────────────────────────────── */}
