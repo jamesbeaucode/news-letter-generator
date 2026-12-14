@@ -223,9 +223,13 @@ export default function Email({ data = sampleData }: EmailProps) {
 
             /* Hero */
             .hero-nav { padding: 20px 16px 0 !important; }
-            .hero-title-block { padding: 36px 16px 28px !important; }
+            .hero-title-block { padding: 36px 16px 16px !important; }
             .hero-h1 { font-size: 32px !important; line-height: 1.1 !important; }
-            .hero-bg { height: 257px !important; min-height: 257px !important; }
+            .hero-bg {
+              width: 100% !important;
+              height: auto !important;
+              aspect-ratio: 16 / 9 !important;
+            }
 
             /* Spotlight — stack image above text */
             .spotlight-img-col,
@@ -307,95 +311,95 @@ export default function Email({ data = sampleData }: EmailProps) {
           {/* ── HERO ─────────────────────────────────────────────────────── */}
           <Section style={{ padding: 0 }}>
             <Row>
-              <Column
-                className="hero-bg"
-                height={409}
-                style={{
-                  backgroundImage: `url(${val(content.heroImage)})`,
-                  backgroundSize: "cover",
-                  backgroundPosition: "center 30%",
-                  backgroundColor: "#4f5a63",
-                  padding: 0,
-                  height: 409,
-                  minHeight: 409,
-                }}
-              >
-                {/* Nav bar */}
-                <table
-                  width="100%"
-                  cellPadding={0}
-                  cellSpacing={0}
-                  className="hero-nav"
-                  style={{ padding: "30px 44px 0" }}
+              <Column style={{ padding: 0, width: "100%" }}>
+                <div
+                  className="hero-bg"
+                  style={{
+                    backgroundImage: `url(${val(content.heroImage)})`,
+                    backgroundSize: "cover",
+                    backgroundPosition: "center 30%",
+                    backgroundColor: "#4f5a63",
+                    width: "100%",
+                    aspectRatio: "16 / 9",
+                  }}
                 >
-                  <tbody>
-                    <tr>
-                      <td>
-                        <Img
-                          src={LOGO}
-                          height={40}
-                          alt="Ascend"
-                          style={{ display: "block" }}
-                        />
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
+                  {/* Nav bar */}
+                  <table
+                    width="100%"
+                    cellPadding={0}
+                    cellSpacing={0}
+                    className="hero-nav"
+                    style={{ padding: "30px 44px 0" }}
+                  >
+                    <tbody>
+                      <tr>
+                        <td>
+                          <Img
+                            src={LOGO}
+                            height={40}
+                            alt="Ascend"
+                            style={{ display: "block" }}
+                          />
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
 
-                {/* Hero title block */}
-                <table
-                  width="100%"
-                  cellPadding={0}
-                  cellSpacing={0}
-                  className="hero-title-block"
-                  style={{ padding: "64px 44px 44px" }}
-                >
-                  <tbody>
-                    <tr>
-                      <td>
-                        {/* Red accent bar */}
-                        <div
-                          style={{
-                            width: 92,
-                            height: 5,
-                            backgroundColor: c.red,
-                            marginBottom: 20,
-                          }}
-                        />
-                        <Text
-                          style={{
-                            fontFamily: font,
-                            fontSize: 13,
-                            fontWeight: 800,
-                            letterSpacing: "0.18em",
-                            textTransform: "uppercase",
-                            color: "#fff",
-                            margin: "0 0 14px",
-                            opacity: 0.92,
-                          }}
-                        >
-                          {val(content.heroSubtitle)}
-                        </Text>
-                        <Heading
-                          as="h1"
-                          className="hero-h1"
-                          style={{
-                            fontFamily: font,
-                            fontSize: 56,
-                            fontWeight: 800,
-                            lineHeight: "1",
-                            letterSpacing: "-0.02em",
-                            color: "#fff",
-                            margin: 0,
-                            maxWidth: 540,
-                          }}
-                        >
-                          {val(content.heroTitle)}
-                        </Heading>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
+                  {/* Hero title block */}
+                  <table
+                    width="100%"
+                    cellPadding={0}
+                    cellSpacing={0}
+                    className="hero-title-block"
+                    style={{ padding: "64px 44px 24px" }}
+                  >
+                    <tbody>
+                      <tr>
+                        <td>
+                          {/* Red accent bar */}
+                          <div
+                            style={{
+                              width: 92,
+                              height: 5,
+                              backgroundColor: c.red,
+                              marginBottom: 20,
+                            }}
+                          />
+                          <Text
+                            style={{
+                              fontFamily: font,
+                              fontSize: 13,
+                              fontWeight: 800,
+                              letterSpacing: "0.18em",
+                              textTransform: "uppercase",
+                              color: "#fff",
+                              margin: "0 0 14px",
+                              opacity: 0.92,
+                            }}
+                          >
+                            {val(content.heroSubtitle)}
+                          </Text>
+                          <Heading
+                            as="h1"
+                            className="hero-h1"
+                            style={{
+                              fontFamily: font,
+                              fontSize: 56,
+                              fontWeight: 800,
+                              lineHeight: "1",
+                              letterSpacing: "-0.02em",
+                              color: "#fff",
+                              margin: 0,
+                              maxWidth: 540,
+                            }}
+                          >
+                            {val(content.heroTitle)}
+                          </Heading>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
               </Column>
             </Row>
           </Section>
