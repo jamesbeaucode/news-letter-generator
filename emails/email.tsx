@@ -321,6 +321,8 @@ export default function Email({ data = sampleData }: EmailProps) {
                     backgroundColor: "#4f5a63",
                     width: "100%",
                     aspectRatio: "16 / 9",
+                    display: "flex",
+                    flexDirection: "column",
                   }}
                 >
                   {/* Nav bar */}
@@ -351,7 +353,7 @@ export default function Email({ data = sampleData }: EmailProps) {
                     cellPadding={0}
                     cellSpacing={0}
                     className="hero-title-block"
-                    style={{ padding: "64px 44px 24px" }}
+                    style={{ marginTop: "auto", padding: "24px 44px 28px" }}
                   >
                     <tbody>
                       <tr>
