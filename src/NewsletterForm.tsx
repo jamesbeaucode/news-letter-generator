@@ -7,6 +7,9 @@ import {
 } from "@/components/ui/hover-card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { EditorIntroField } from "@/components/editor-intro-field";
+import { DEFAULT_EMAIL_TEMPLATE_ID } from "@/lib/email-templates";
+import { stripHtml } from "@/lib/editor-html";
 import { useNewsLetterStore } from "./stores/newsLetterStore";
 
 type FieldProps = {
@@ -94,7 +97,14 @@ function FormSection({ title, info, children }: SectionProps) {
   );
 }
 
-function NewsletterForm() {
+type NewsletterFormProps = {
+  templateId?: string;
+};
+
+function NewsletterForm({
+  templateId = DEFAULT_EMAIL_TEMPLATE_ID,
+}: NewsletterFormProps) {
+  const isEditorIntro = templateId === "template-two";
   const data = useNewsLetterStore((state) => state.data);
   const updateField = useNewsLetterStore((state) => state.updateField);
   const updateNested = useNewsLetterStore((state) => state.updateNested);
@@ -134,29 +144,44 @@ function NewsletterForm() {
       <FormSection
         title="Main article"
         info={{
-          description:
-            "The main article is the primary featured story block shown directly below the hero.",
+          description: isEditorIntro
+            ? "The main article is a letter. A heading, paragraphs, and bold text are rendered in the Editor Intro section."
+            : "The main article is the primary featured story block shown directly below the hero.",
           imageUrl: "/images/main-desc.png",
         }}
       >
-        <Field
-          label="Subtitle"
-          value={data.mainArticle.subTitle}
-          onChange={(value) => updateNested("mainArticle", "subTitle", value)}
-        />
-        <Field
-          label="Title"
-          value={data.mainArticle.title}
-          onChange={(value) => updateNested("mainArticle", "title", value)}
-        />
-        <Field
-          label="Description"
-          value={data.mainArticle.description}
-          onChange={(value) =>
-            updateNested("mainArticle", "description", value)
-          }
-          multiline
-        />
+        {isEditorIntro ? (
+          <EditorIntroField
+            value={data.mainArticle.description}
+            onChange={(html, title) => {
+              updateNested("mainArticle", "description", html);
+              updateNested("mainArticle", "title", title);
+            }}
+          />
+        ) : (
+          <>
+            <Field
+              label="Subtitle"
+              value={data.mainArticle.subTitle}
+              onChange={(value) =>
+                updateNested("mainArticle", "subTitle", value)
+              }
+            />
+            <Field
+              label="Title"
+              value={data.mainArticle.title}
+              onChange={(value) => updateNested("mainArticle", "title", value)}
+            />
+            <Field
+              label="Description"
+              value={stripHtml(data.mainArticle.description ?? "")}
+              onChange={(value) =>
+                updateNested("mainArticle", "description", value)
+              }
+              multiline
+            />
+          </>
+        )}
       </FormSection>
 
       <FormSection

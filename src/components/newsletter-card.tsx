@@ -42,6 +42,7 @@ export function NewsletterCard({
       <div className="flex flex-1 flex-col gap-3 p-4">
         <div>
           <h3 className="truncate font-medium">{newsletter.title}</h3>
+          <p className="mt-1 text-xs text-muted-foreground">{template.name}</p>
           <p className="mt-1 text-xs text-muted-foreground">
             {wasUpdated ? "Updated" : "Created"}{" "}
             {formatDate(wasUpdated ? updatedAt : newsletter.createdAt)}

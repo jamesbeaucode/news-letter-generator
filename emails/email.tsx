@@ -15,6 +15,7 @@ import {
   Preview,
 } from "react-email";
 import * as React from "react";
+import { plainArticleText } from "../src/lib/editor-html";
 import {
   emptyData,
   sampleData,
@@ -446,9 +447,13 @@ export default function Email({ data = sampleData }: EmailProps) {
                     margin: "0 auto",
                     maxWidth: 560,
                     lineHeight: "1.75",
+                    whiteSpace: "pre-line",
                   }}
                 >
-                  {val(content.mainArticle.description)}
+                  {plainArticleText(
+                    val(content.mainArticle.title),
+                    val(content.mainArticle.description),
+                  )}
                 </Text>
               </Column>
             </Row>

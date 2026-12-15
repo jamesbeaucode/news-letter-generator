@@ -5,11 +5,23 @@ import { cn } from "@/lib/utils";
 
 type PreviewMode = "desktop" | "mobile";
 
+type TemplateOption = {
+  id: string;
+  name: string;
+};
+
 type EmailPreviewModalProps = {
   html: string;
   title?: string;
   open: boolean;
   onClose: () => void;
+  templateOptions?: TemplateOption[];
+  templateId?: string;
+  onTemplateChange?: (templateId: string) => void;
+  onUseTemplate?: () => void;
+  useTemplateLabel?: string;
+  useTemplateDisabled?: boolean;
+  notice?: string | null;
 };
 
 export function EmailPreviewModal({
@@ -17,6 +29,13 @@ export function EmailPreviewModal({
   title = "Email Preview",
   open,
   onClose,
+  templateOptions,
+  templateId,
+  onTemplateChange,
+  onUseTemplate,
+  useTemplateLabel = "Use this template",
+  useTemplateDisabled = false,
+  notice,
 }: EmailPreviewModalProps) {
   const [previewMode, setPreviewMode] = useState<PreviewMode>("desktop");
 
@@ -40,7 +59,7 @@ export function EmailPreviewModal({
     if (!open) setPreviewMode("desktop");
   }, [open]);
 
-  if (!open || !html) return null;
+  if (!open) return null;
 
   return (
     <div
@@ -55,11 +74,41 @@ export function EmailPreviewModal({
         aria-labelledby="preview-modal-title"
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="flex shrink-0 items-center justify-between gap-4 border-b border-border bg-muted px-4 py-3">
-          <h2 id="preview-modal-title" className="text-xl font-medium">
-            {title}
-          </h2>
-          <div className="flex items-center gap-2">
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-4 border-b border-border bg-muted px-4 py-3">
+          <div className="flex min-w-0 flex-col gap-2">
+            <h2 id="preview-modal-title" className="text-xl font-medium">
+              {title}
+            </h2>
+            {onTemplateChange && templateOptions && templateOptions.length > 0 && (
+              <label className="flex items-center gap-2 text-xs text-muted-foreground">
+                Template
+                <select
+                  className="h-7 border border-input bg-background px-2 text-xs text-foreground"
+                  value={templateId}
+                  onChange={(event) => onTemplateChange(event.target.value)}
+                >
+                  {templateOptions.map((option) => (
+                    <option key={option.id} value={option.id}>
+                      {option.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            {notice && (
+              <span className="text-xs text-muted-foreground">{notice}</span>
+            )}
+            {onUseTemplate && (
+              <Button
+                type="button"
+                onClick={onUseTemplate}
+                disabled={useTemplateDisabled}
+              >
+                {useTemplateLabel}
+              </Button>
+            )}
             <div
               className="flex items-center rounded-none border border-border bg-background p-0.5"
               role="group"
